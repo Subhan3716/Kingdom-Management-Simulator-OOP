@@ -1,4 +1,6 @@
 #include"population.h"
+#include <fstream>
+#include <cstdlib>
 Population::Population() {
     total = 100;
     peasants = 60;
@@ -65,11 +67,11 @@ void Population::saveToFile() const {
         cerr << "Error: Unable to save population data.\n";
         return;
     }
-    out <<"Total: "<< total << endl;
-    out << "Peasants: "<<peasants << endl;
-    out <<"Merchants: "<< merchants << endl;
-    out << "Nobles: "<<nobles << endl;
-    out << "happiness: "<<happiness << endl;
+    out << total << endl;
+    out << peasants << endl;
+    out << merchants << endl;
+    out << nobles << endl;
+    out << happiness << endl;
     out.close();
     cout << "Population data saved successfully.\n";
 }

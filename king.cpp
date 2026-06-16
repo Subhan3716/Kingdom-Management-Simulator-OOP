@@ -1,4 +1,5 @@
 #include "king.h"
+#include <algorithm>
 #include <cstdlib>
 #include <ctime>
 
@@ -180,7 +181,7 @@ void Kingdom::simulateTurn() {
         return;
     }
 
-    cout << "\n🔄 Simulating turn for King " << king->getName() << "...\n";
+    cout << "\nSimulating turn for King " << king->getName() << "...\n";
     int eventRoll = rand() % 100;
     if (eventRoll < 10) {
         attemptAssassination();
@@ -199,7 +200,7 @@ void Kingdom::simulateTurn() {
 }
 
 void Kingdom::attemptAssassination() {
-    cout << " An assassination attempt is underway...\n";
+    cout << "An assassination attempt is underway...\n";
     if (rand() % 100 < 25) {
         king->assassinate();
         unstable = true;
@@ -213,7 +214,7 @@ void Kingdom::factionUnrest() {
     if (factions.empty()) return;
     int index = rand() % factions.size();
     Faction& f = factions[index];
-    cout << "Fight " << f.getName() << " is stirring unrest!\n";
+    cout << "Faction " << f.getName() << " is stirring unrest!\n";
     f.increaseInfluence(10);
     king->decreaseStability(15);
 }
@@ -230,7 +231,7 @@ void Kingdom::showStatus() const {
         cout << "No living king.\n";
     }
 
-    cout << "Kingdom is " << (unstable ? "UNSTABLE ⚠️" : "stable ✅") << endl;
+    cout << "Kingdom is " << (unstable ? "UNSTABLE" : "stable") << endl;
     cout << "\n--- Factions ---\n";
     for (const auto& f : factions) {
         cout << f.getName() << " | Influence: " << f.getInfluence() << endl;

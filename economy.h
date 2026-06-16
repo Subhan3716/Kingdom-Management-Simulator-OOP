@@ -9,10 +9,11 @@ class Economy {
         Economy();
         void taxPopulation(const Population& pop);
         void spend(int amount);
+        void setTaxRate(float newRate);
         void showStats() const;
         void saveToFile() const;
         void loadFromFile();
         int getTreasury() const;
         void receiveLoan(int amount);
-        void resetTreasury();  // subhan
+        void resetTreasury();
     };

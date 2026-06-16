@@ -1,0 +1,9 @@
+.vs/
+.vscode/
+*.exe
+army.txt
+economy.txt
+population.txt
+resources.txt
+build/
+out/

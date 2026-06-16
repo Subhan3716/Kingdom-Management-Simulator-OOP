@@ -1,4 +1,5 @@
 #include"army.h"
+#include <fstream>
 Army::Army() {
     soldiers = 20;
     morale = 70;       // 0–100 scale

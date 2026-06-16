@@ -1,4 +1,5 @@
 #include"economy.h"
+#include <fstream>
 Economy::Economy() {
     treasury = 1000;
     taxRate = 5;          
@@ -55,9 +56,9 @@ void Economy:: saveToFile() const {
         return;
     }
 
-    out << "Treasury: " << treasury << endl;
-    out << "Tax Rate: " << taxRate << endl;
-    out << "Inflation: " << inflation << endl;
+    out << treasury << endl;
+    out << taxRate << endl;
+    out << inflation << endl;
     out.close();
 
     cout << "Economy saved to file.\n";
@@ -79,4 +80,16 @@ int Economy:: getTreasury() const {
 }
 void Economy:: receiveLoan(int amount) {
     treasury = treasury + amount;
+}
+void Economy::setTaxRate(float newRate) {
+    if (newRate < 0) {
+        newRate = 0;
+    }
+    if (newRate > 100) {
+        newRate = 100;
+    }
+    taxRate = newRate;
+}
+void Economy::resetTreasury() {
+    treasury = 1000;
 }

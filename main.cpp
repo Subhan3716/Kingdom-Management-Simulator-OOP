@@ -5,10 +5,9 @@
 #include "bankingcorruption.h"
 #include "king.h"
 #include "resources.h"
-#include "trademarketdiplomacy.h"
+#include "MultiplayerSystem.h"
 
 using namespace std;
-
 void displayMainMenu() {
     cout << "\n=== KINGDOM MANAGEMENT SIMULATOR ===" << endl;
     cout << "1. Manage Population & Economy" << endl;
@@ -46,7 +45,8 @@ void handlePopulationEconomy(Population& pop, Economy& eco) {
                 int newRate;
                 cout << "Enter new tax rate (0-100): ";
                 cin >> newRate;
-                eco = Economy(); // Simplified adjustment
+                eco.setTaxRate(static_cast<float>(newRate));
+                cout << "Tax rate updated.\n";
                 break;
             }
             case 4:
